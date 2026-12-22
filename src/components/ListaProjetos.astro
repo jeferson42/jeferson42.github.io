@@ -2,10 +2,13 @@
 import { getCollection } from 'astro:content';
 const projetos = (await getCollection('projetos')).sort((a, b) => a.data.ordem - b.data.ordem);
 ---
-{projetos.map(({ id, data }) => (
-  <a class="cartao" href={`/projetos/${id}/`}>
-    <h3>{data.titulo}</h3>
-    <p>{data.resumo}</p>
-    <ul class="tags">{data.tecnologias.map((t) => <li>{t}</li>)}</ul>
-  </a>
-))}
+<div class="grade">
+  {projetos.map(({ id, data }, i) => (
+    <a class:list={['cartao', { destaque: i === 0 }]} href={`/projetos/${id}/`}>
+      {i === 0 && <span class="selo">Projeto em destaque</span>}
+      <h3>{data.titulo}</h3>
+      <p>{data.resumo}</p>
+      <ul class="tags">{data.tecnologias.map((t) => <li>{t}</li>)}</ul>
+    </a>
+  ))}
+</div>

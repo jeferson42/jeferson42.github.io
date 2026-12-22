@@ -10,9 +10,12 @@ const { projeto } = Astro.props;
 const { Content } = await render(projeto);
 ---
 <Base titulo={projeto.data.titulo} descricao={projeto.data.resumo}>
-  <h1>{projeto.data.titulo}</h1>
-  <p class="suave">{projeto.data.resumo}</p>
-  <ul class="tags">{projeto.data.tecnologias.map((t) => <li>{t}</li>)}</ul>
-  <Content />
-  <p><a href={projeto.data.repositorio}>Ver o código no GitHub</a></p>
+  <div class="topo-pagina texto">
+    <p class="sobretitulo"><a href="/projetos/">← Projetos</a></p>
+    <h1>{projeto.data.titulo}</h1>
+    <p class="lead">{projeto.data.resumo}</p>
+    <ul class="tags">{projeto.data.tecnologias.map((t) => <li>{t}</li>)}</ul>
+    <div class="botoes"><a class="botao cheio" href={projeto.data.repositorio}>Ver o código no GitHub</a></div>
+  </div>
+  <article class="secao texto"><Content /></article>
 </Base>

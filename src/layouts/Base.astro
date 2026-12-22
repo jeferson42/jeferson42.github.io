@@ -12,11 +12,13 @@ const { titulo, descricao = 'Portfólio de Jeferson Rodrigues: projetos e estudo
     <meta name="description" content={descricao} />
     <meta property="og:title" content={titulo} />
     <meta property="og:description" content={descricao} />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono&family=Space+Grotesk:wght@600;700&display=swap" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   </head>
   <body>
     <header class="pagina">
-      <a href="/"><strong>Jeferson Rodrigues</strong></a>
+      <a class="marca" href="/"><span>JR</span>Jeferson Rodrigues</a>
       <nav>
         <a href="/projetos/">Projetos</a>
         <a href="/sobre/">Sobre</a>
@@ -24,6 +26,6 @@ const { titulo, descricao = 'Portfólio de Jeferson Rodrigues: projetos e estudo
       </nav>
     </header>
     <main class="pagina"><slot /></main>
-    <footer class="pagina suave">Feito com Astro e publicado no GitHub Pages.</footer>
+    <footer class="pagina">Feito com Astro e publicado no GitHub Pages.</footer>
   </body>
 </html>

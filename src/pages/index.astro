@@ -1,10 +1,31 @@
 ---
 import Base from '../layouts/Base.astro';
 import ListaProjetos from '../components/ListaProjetos.astro';
+const acoes = [
+  ['Baixar projeto', 'git clone'],
+  ['Alterações', 'git commit'],
+  ['Sincronizar', 'git pull'],
+  ['Encaminhar', 'git push'],
+];
 ---
 <Base titulo="Início">
-  <h1>Analista de software</h1>
-  <p>Trabalho com Visual Basic 6 e cuido de um time de desenvolvimento. Hoje estudo C# e .NET com foco em back-end.</p>
-  <h2>Projetos</h2>
-  <ListaProjetos />
+  <section class="abertura">
+    <div>
+      <p class="sobretitulo">Jeferson Rodrigues · analista de software</p>
+      <h1>Software que resolve <span class="gradiente">problema real.</span></h1>
+      <p class="lead">Trabalho com Visual Basic 6 e cuido de um time de desenvolvimento. Hoje estudo C# e .NET com foco em back-end.</p>
+      <div class="botoes">
+        <a class="botao cheio" href="#projetos">Ver projetos</a>
+        <a class="botao" href="https://github.com/jeferson42">Meu GitHub</a>
+      </div>
+    </div>
+    <div class="janela">
+      <div class="janela-topo"><i></i><i></i><i></i><span>SimpleGit: git sem falar git</span></div>
+      <ul>{acoes.map(([acao, comando]) => <li>{acao}<code>{comando}</code></li>)}</ul>
+    </div>
+  </section>
+  <section class="secao" id="projetos">
+    <h2>Projetos</h2>
+    <ListaProjetos />
+  </section>
 </Base>
