@@ -1,0 +1,29 @@
+---
+import '../styles/global.css';
+interface Props { titulo: string; descricao?: string }
+const { titulo, descricao = 'Portfólio de Jeferson Rodrigues: projetos e estudos em desenvolvimento de software.' } = Astro.props;
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo} | Jeferson Rodrigues</title>
+    <meta name="description" content={descricao} />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descricao} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <header class="pagina">
+      <a href="/"><strong>Jeferson Rodrigues</strong></a>
+      <nav>
+        <a href="/projetos/">Projetos</a>
+        <a href="/sobre/">Sobre</a>
+        <a href="https://github.com/jeferson42">GitHub</a>
+      </nav>
+    </header>
+    <main class="pagina"><slot /></main>
+    <footer class="pagina suave">Feito com Astro e publicado no GitHub Pages.</footer>
+  </body>
+</html>
