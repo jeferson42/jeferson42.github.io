@@ -12,3 +12,17 @@ const projetos = (await getCollection('projetos')).sort((a, b) => a.data.ordem -
     </a>
   ))}
 </div>
+
+<script>
+  // cada card surge quando chega na tela; sem JavaScript todos ficam visíveis
+  const cards = document.querySelectorAll<HTMLElement>('.grade a.cartao');
+  const olho = new IntersectionObserver((itens) => {
+    itens.filter((i) => i.isIntersecting).forEach((i, n) => {
+      const card = i.target as HTMLElement;
+      card.style.animationDelay = `${n * 180}ms`;
+      card.classList.replace('espera', 'surge');
+      olho.unobserve(card);
+    });
+  }, { threshold: 0.25 });
+  cards.forEach((c) => { c.classList.add('espera'); olho.observe(c); });
+</script>

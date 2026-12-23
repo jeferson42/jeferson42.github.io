@@ -1,31 +1,21 @@
 ---
+import { existsSync } from 'node:fs';
 import Base from '../layouts/Base.astro';
 import ListaProjetos from '../components/ListaProjetos.astro';
-const acoes = [
-  ['Baixar projeto', 'git clone'],
-  ['Alterações', 'git commit'],
-  ['Sincronizar', 'git pull'],
-  ['Encaminhar', 'git push'],
-];
+// a foto aparece sozinha quando o arquivo public/foto.jpg existir
+const temFoto = existsSync('public/foto.jpg');
 ---
 <Base titulo="Início">
   <section class="abertura">
-    <div>
-      <p class="sobretitulo">Olá, eu sou Jeferson Rodrigues</p>
-      <h1>Desenvolvedor de <span class="gradiente">software</span></h1>
-      <p class="lead">Trabalho com Visual Basic 6 e cuido de um time de desenvolvimento. Hoje estudo C# e .NET com foco em back-end.</p>
-      <div class="botoes">
-        <a class="botao cheio" href="#projetos">Ver projetos</a>
-        <a class="botao" href="https://github.com/jeferson42">Meu GitHub</a>
-      </div>
-    </div>
-    <div class="janela">
-      <div class="janela-topo"><i></i><i></i><i></i><span>SimpleGit: git sem falar git</span></div>
-      <ul>{acoes.map(([acao, comando]) => <li>{acao}<code>{comando}</code></li>)}</ul>
-    </div>
+    {temFoto && <img class="foto" src="/foto.jpg" alt="Foto de Jeferson Rodrigues" width="168" height="168" />}
+    <h1>Jeferson <span class="gradiente">Rodrigues</span></h1>
+    <p class="funcao">Desenvolvedor de software</p>
+    <p class="lead">Trabalho com Visual Basic 6 e cuido de um time de desenvolvimento. Hoje estudo C# e .NET com foco em back-end.</p>
+    <a class="botao" href="/sobre/">Sobre mim</a>
+    <a class="rolar" href="#projetos">Projetos ↓</a>
   </section>
   <section class="secao" id="projetos">
-    <h2>Projetos</h2>
+    <h2>Projetos em destaque</h2>
     <ListaProjetos />
   </section>
 </Base>
